@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gasket Outline Fit Test Lab [HTML/JS]</title>
+<style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #F0F4F8; color: #1E293B; margin: 0; padding: 20px; }
+        .container { max-width: 650px; margin: 0 auto; background: white; padding: 24px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        h2 { margin-top: 0; color: #0F172A; }
+        .stage { width: 300px; height: 300px; margin: 20px auto; border: 2px dashed #94A3B8; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; background: #F8FAFC; }
+        .gasket { width: 180px; height: 180px; border: 8px solid #3B82F6; border-radius: 40px; position: absolute; transition: transform 0.1s ease; }
+        .controls { text-align: center; margin-top: 20px; }
+        input[type=range] { width: 100%; max-width: 300px; }
+    </style>
+</head>
+<body>
+<div class="container">
+<h2>Gasket Outline Fit Test Lab</h2>
+<p>Rotate the sealing gasket using the dial until it aligns perfectly with the flange slot.</p>
+<div class="stage">
+<div id="gasket" class="gasket">
+</div>
+</div>
+<div class="controls">
+<label>Rotation Angle: <span id="angleVal">0</span>&deg;</label>
+<br>
+<input type="range" min="0" max="360" value="0" id="rotRange" oninput="updateRotation()">
+<p id="feedback" style="font-weight: bold; margin-top: 15px;">
+</p>
+</div>
+</div>
+<script>
+    const targetAngle = 45;
+    function updateRotation() {
+        let val = parseInt(document.getElementById("rotRange").value);
+        document.getElementById("angleVal").innerText = val;
+        document.getElementById("gasket").style.transform = `rotate(${val}deg)`;
+
+        let fb = document.getElementById("feedback");
+        if(Math.abs(val - targetAngle) <= 3) {
+            fb.innerText = "Perfect fit! Gasket flange aligned.";
+            fb.style.color = "#10B981";
+        } else {
+            fb.innerText = "Misaligned. Target is 45 degrees.";
+            fb.style.color = "#DC2626";
+        }
+    }
+    updateRotation();
+</script>
+</body>
+</html>
